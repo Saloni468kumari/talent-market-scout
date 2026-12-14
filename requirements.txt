@@ -1,0 +1,9 @@
+langgraph>=1.0
+langchain>=1.0
+langchain-anthropic>=1.0      # or langchain-openai / langchain-google-genai, see .env.example
+python-dotenv>=1.0
+requests>=2.31
+pydantic>=2.6
+streamlit>=1.35               # optional: only for app.py
+pytest>=8.0                   # optional: tests
+langchain-google-genai>=4.0

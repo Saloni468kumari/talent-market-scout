@@ -1,0 +1,8 @@
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+# the assessment document must NOT be committed
+Joveo_*.pdf
+*Assessment*.pdf
