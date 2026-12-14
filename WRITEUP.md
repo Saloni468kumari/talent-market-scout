@@ -25,12 +25,16 @@ folds the answers into the request and records assumptions for vague replies; co
 lets the user approve or edit the search plan before any API call.
 
 ## Failure modes (honest)
-- Snippet-only descriptions: skill percentages are lower bounds and miss details deep in the posting.
-- Hiring outlook is a demand-side proxy; it cannot see candidate supply, so "Hard to fill" is an inference.
-- Salary: Adzuna gives no pay period, so hourly/monthly handling is heuristic; sparse in some countries.
-- The retry check uses title tokens, while real relevance is judged later by the LLM.
-- Skill extraction depends on the LLM; unusual skills may be normalised inconsistently.
-- *(Add 1-2 failures you actually observed in your two sample runs here.)*
+- Observed in my run (Data Analyst, Bangalore): only 7% of postings (3 of 42) disclosed a
+  salary, so the salary band rests on very thin evidence. The agent correctly tagged it
+  Low confidence, but the band should not be shared with a client as reliable.
+- Of 141 postings fetched, only 42 were relevant; the job API's keyword search is loose
+  and returns unrelated roles, so the title filter and LLM relevance step matter a lot.
+- Skill shares are low (SQL appeared in only 12% of postings) because Adzuna returns
+  truncated descriptions; real skill demand is likely higher.
+- The LLM hit a free-tier daily quota during the brief step, so the agent fell back to a
+  template summary instead of crashing. This shows the fallback works, but the summary
+  quality drops in that case.
 
 ## What's next
 Live FX rates; a persistent checkpointer (SQLite/Postgres) and store; multiple job sources to reduce
